@@ -194,7 +194,7 @@ h2::before { content: ""; display: inline-block; height: 48px; }
   .art-grid { columns: 2; }
   .art-feature { display: contents; }
   .featured-artwork { column-span: all; padding-top: var(--art-gap); }
-  .art-feature:first-child > :first-child { padding-top: 0; }
+  .art-feature:first-child > :first-child { column-span: all; padding-top: 0; }
 }
 @media (max-width: 21.99rem) { .art-grid { columns: 1; } }
 
