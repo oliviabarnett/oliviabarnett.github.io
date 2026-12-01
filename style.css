@@ -1,0 +1,248 @@
+:root {
+  position: relative;
+  color-scheme: dark;
+  --paper: #372a36;
+  --fine-rule: #41343f;
+  --major-rule: #4b3f49;
+  --cross: #6b5c67;
+  --ink: #f3ecee;
+  --muted-ink: #dfd4db;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+/* The CSS grid also serves as the fallback when the SVG is unavailable. */
+:root::before, :root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+:root::after {
+  background-image:
+    conic-gradient(at 9px 1px, transparent 75%, var(--cross) 0),
+    conic-gradient(at 1px 9px, transparent 75%, var(--cross) 0);
+  background-size: 128px 128px;
+  background-position: 12px 16px, 16px 12px;
+}
+/* The SVG places this one cross on the curved rule. */
+.hand-drawn-grid::after {
+  --mask-top: calc(var(--curved-rule-y) - 6px);
+  --mask-bottom: calc(var(--curved-rule-y) + 6px);
+  mask-image:
+    linear-gradient(to right, transparent 24px, black 24px),
+    linear-gradient(to bottom, black var(--mask-top), transparent var(--mask-top) var(--mask-bottom), black var(--mask-bottom));
+}
+:root::before {
+  background-image:
+    linear-gradient(to right, var(--major-rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--horizontal-major-ink, var(--major-rule)) 1px, transparent 1px),
+    linear-gradient(to right, var(--fine-rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--horizontal-ink, var(--fine-rule)) 1px, transparent 1px);
+  background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
+  background-position: 16px 16px;
+}
+.hand-drawn-grid {
+  --horizontal-ink: transparent;
+  --horizontal-major-ink: transparent;
+}
+#fine-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--fine-rule);
+}
+.edge-bend {
+  vector-effect: non-scaling-stroke;
+  stroke: color-mix(in srgb, var(--fine-rule) 65%, var(--major-rule));
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
+  .edge-bend {
+    animation: flex-line var(--duration) ease-in-out var(--delay) infinite alternate;
+  }
+  @keyframes flex-line {
+    from { transform: scaleY(0.7); }
+    to { transform: scaleY(1.25); }
+  }
+}
+
+body {
+  --gutter: max(1.5rem, min(5vw, 4rem), calc(50% - 30rem));
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 var(--gutter);
+  margin-inline: calc(16px + round(nearest, var(--gutter) - 16px, 32px));
+  font: 1rem "Rowan", Georgia, serif;
+}
+.intro {
+  box-sizing: border-box;
+  padding-top: clamp(3.5rem, 8vw, 7rem);
+  min-height: 384px;
+  min-height: round(nearest, clamp(288px, 64svh, 608px), 32px);
+}
+h1, h2, h3 {
+  font-weight: 400;
+  text-shadow: 0 0 0.07em rgb(255 255 255 / 18%), 0 0 0.24em rgb(255 255 255 / 12%);
+}
+h1 {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  margin: 0;
+  font-size: clamp(2.75rem, 2rem + 2.5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+h1::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.25em -0.4em;
+  border-radius: 0.55em;
+  background: var(--paper);
+  filter: blur(0.3em);
+  pointer-events: none;
+}
+.section-links {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 0.55em;
+  margin-top: 0.5rem;
+  color: var(--muted-ink);
+  font-size: 1.0625rem;
+}
+.section-links a {
+  color: inherit;
+  padding-block: 0.35em;
+  text-decoration: none;
+}
+.section-links a:hover, .section-links a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.section-links span { color: #ac9daa; }
+.bio {
+  max-width: 47rem;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.bio p { margin: 0; }
+.bio p + p { margin-top: 0.5rem; }
+.bio a { color: inherit; text-underline-offset: 0.2em; }
+
+main section {
+  min-height: 320px;
+  min-height: round(nearest, clamp(224px, 44svh, 416px), 32px);
+  scroll-margin-top: 64px;
+  padding-bottom: calc(var(--section-gap, 0px) + var(--rule-offset, 0px));
+}
+main section:last-child { min-height: max(320px, calc(100svh - 64px)); }
+h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+/* The bottom of this zero-width spacer puts the text baseline on a rule. */
+h2::before { content: ""; display: inline-block; height: 48px; }
+
+#artsy-things { --section-gap: 64px; }
+.art-grid {
+  --art-gap: clamp(0.625rem, 1.5vw, 1rem);
+  columns: 3;
+  column-gap: var(--art-gap);
+  margin-top: 1.5rem;
+}
+.art-grid a {
+  display: block;
+  break-inside: avoid;
+  margin-bottom: var(--art-gap);
+  cursor: zoom-in;
+}
+.art-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.art-grid a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; color: inherit; }
+.art-feature {
+  column-span: all;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  column-gap: var(--art-gap);
+  align-items: start;
+  padding-top: var(--art-gap);
+}
+#pink-shell { scroll-margin-top: 1rem; }
+@media (max-width: 47.99rem) {
+  .art-grid { columns: 2; }
+  .art-feature { display: contents; }
+  #pink-shell { column-span: all; padding-top: var(--art-gap); }
+}
+@media (max-width: 21.99rem) { .art-grid { columns: 1; } }
+
+#writings { display: flow-root; }
+.profile-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--muted-ink);
+  text-underline-offset: 0.2em;
+}
+:is(#writings, #book-list):focus-visible { outline: none; }
+:is(#writings, #book-list):focus-visible h2 { box-shadow: -0.18em 0 var(--cross); }
+.reading-links {
+  padding: 0;
+  margin: 0.3rem 0 2rem;
+  list-style: none;
+}
+#writings .reading-links { margin-top: 1.25rem; }
+#book-list h3 {
+  margin: 2rem 0 0;
+  font-size: 1.25rem;
+}
+.reading-links a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  color: inherit;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-decoration-color: var(--cross);
+  text-underline-offset: 0.2em;
+}
+.reading-links cite { font-style: normal; }
+:is(.profile-link, .reading-links a):is(:hover, :focus-visible) {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+
+footer {
+  margin-top: auto;
+  padding-block: 2rem clamp(1rem, 4vh, 2.5rem);
+}
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #cbbeca;
+  border-radius: 0.25rem;
+}
+.socials a:hover, .socials a:focus-visible { color: var(--ink); }
+.socials a:focus-visible { outline: 2px solid currentColor; }
+.socials svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
