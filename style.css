@@ -187,7 +187,7 @@ h2::before { content: ""; display: inline-block; height: 48px; }
   padding-top: var(--art-gap);
 }
 .art-feature--landscape { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
-.art-feature--portrait-first { grid-template-columns: minmax(0, 0.744fr) minmax(0, 1fr); }
+.art-feature--opening { grid-template-columns: minmax(0, 1.358fr) minmax(0, 1fr); }
 .art-feature:first-child { padding-top: 0; }
 .featured-artwork { scroll-margin-top: 1rem; }
 @media (max-width: 47.99rem) {
