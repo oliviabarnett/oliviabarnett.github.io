@@ -136,4 +136,4 @@ const alignSections = new ResizeObserver(entries => {
   });
 });
 alignSections.observe(writings);
-alignSections.observe(document.getElementById("artsy-things"));
+alignSections.observe(document.getElementById("paintings-and-drawings"));

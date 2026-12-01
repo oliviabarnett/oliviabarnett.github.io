@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=rowan@400&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="paper.js" defer></script>
+  <script src="gallery.js" defer></script>
 </head>
 <body>
   <svg id="fine-grid" aria-hidden="true" focusable="false"></svg>
@@ -15,7 +16,7 @@
       <h1>Olivia Malone</h1>
       <nav class="section-links" aria-label="Main">
         <a href="#writings">Writings</a><span aria-hidden="true">·</span>
-        <a href="#artsy-things">Artsy Things</a><span aria-hidden="true">·</span>
+        <a href="#paintings-and-drawings">Paintings &amp; Drawings</a><span aria-hidden="true">·</span>
         <a href="#book-list">Book List</a><span aria-hidden="true">·</span>
         <a href="https://blainemalone.com/">Husband</a>
       </nav>
@@ -36,21 +37,23 @@
         <li><a href="https://oliviabarnett.substack.com/p/late-capitalism-flip-flops-and-fictional">Late Capitalism, Flip Flops, and Fictional Geniuses</a></li>
       </ul>
     </section>
-    <section id="artsy-things" aria-labelledby="artsy-title" tabindex="-1">
-      <h2 id="artsy-title">Artsy Things</h2>
+    <section id="paintings-and-drawings" aria-labelledby="artsy-things" tabindex="-1">
+      <h2 id="artsy-things">Paintings &amp; Drawings</h2>
       <div class="art-grid">
-        <a href="paintings/closed-eyes-large.jpg">
-          <img src="paintings/closed-eyes.jpg" width="640" height="854"
-               srcset="paintings/closed-eyes.jpg 640w, paintings/closed-eyes-large.jpg 1125w"
-               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
-               loading="lazy" decoding="async" alt="A smiling portrait with closed eyes and sunlit cheeks against a blue background.">
-        </a>
-        <a href="paintings/ink-shore-large.jpg">
-          <img src="paintings/ink-shore.jpg" width="640" height="449"
-               srcset="paintings/ink-shore.jpg 640w, paintings/ink-shore-large.jpg 1500w"
-               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
-               loading="lazy" decoding="async" alt="A surreal ink landscape with a house, an eye, a winged creature and a boat.">
-        </a>
+        <div class="art-feature art-feature--landscape">
+          <a class="featured-artwork" id="ink-shore" href="paintings/ink-shore-large.jpg">
+            <img src="paintings/ink-shore.jpg" width="640" height="449"
+                 srcset="paintings/ink-shore.jpg 640w, paintings/ink-shore-large.jpg 1500w"
+                 sizes="auto, (min-width: 64rem) 38rem, (min-width: 48rem) 60vw, 94vw"
+                 loading="lazy" decoding="async" alt="A surreal ink landscape with a house, an eye, a winged creature and a boat.">
+          </a>
+          <a href="paintings/closed-eyes-large.jpg">
+            <img src="paintings/closed-eyes.jpg" width="640" height="854"
+                 srcset="paintings/closed-eyes.jpg 640w, paintings/closed-eyes-large.jpg 1125w"
+                 sizes="auto, (min-width: 64rem) 22rem, (min-width: 48rem) 34vw, (min-width: 22rem) 46vw, 92vw"
+                 loading="lazy" decoding="async" alt="A smiling portrait with closed eyes and sunlit cheeks against a blue background.">
+          </a>
+        </div>
         <a href="paintings/pink-doughnut-portrait-large.jpg">
           <img src="paintings/pink-doughnut-portrait.jpg" width="640" height="879"
                srcset="paintings/pink-doughnut-portrait.jpg 640w, paintings/pink-doughnut-portrait-large.jpg 1092w"
@@ -69,11 +72,11 @@
                sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
                loading="lazy" decoding="async" alt="A side-profile portrait of a bearded man in a black shirt against dark blue.">
         </a>
-        <a href="paintings/painted-eyes-large.jpg">
-          <img src="paintings/painted-eyes.jpg" width="640" height="839"
-               srcset="paintings/painted-eyes.jpg 640w, paintings/painted-eyes-large.jpg 1144w"
+        <a href="paintings/white-haired-portrait-large.jpg">
+          <img src="paintings/white-haired-portrait.jpg" width="640" height="823"
+               srcset="paintings/white-haired-portrait.jpg 640w, paintings/white-haired-portrait-large.jpg 1167w"
                sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
-               loading="lazy" decoding="async" alt="Two painted eyes, one with lavender shadow and the other with vivid red shadow.">
+               loading="lazy" decoding="async" alt="A white-haired, bearded man painted against a dark green background.">
         </a>
         <a href="paintings/fruit-picker-large.jpg">
           <img src="paintings/fruit-picker.jpg" width="640" height="887"
@@ -81,11 +84,11 @@
                sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
                loading="lazy" decoding="async" alt="A figure in a straw hat reaching into leafy branches with a metal bucket at their waist.">
         </a>
-        <a href="paintings/ink-web-large.jpg">
-          <img src="paintings/ink-web.jpg" width="640" height="480"
-               srcset="paintings/ink-web.jpg 640w, paintings/ink-web-large.jpg 1500w"
+        <a href="paintings/rose-portrait-large.jpg">
+          <img src="paintings/rose-portrait.jpg" width="640" height="838"
+               srcset="paintings/rose-portrait.jpg 640w, paintings/rose-portrait-large.jpg 1145w"
                sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
-               loading="lazy" decoding="async" alt="An abstract network of black ink and white oval shapes spreading across a page.">
+               loading="lazy" decoding="async" alt="A face painted on pale canvas with loose rose-colored strokes across the cheeks.">
         </a>
         <a href="paintings/blue-hat-large.jpg">
           <img src="paintings/blue-hat.jpg" width="640" height="872"
@@ -93,11 +96,11 @@
                sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
                loading="lazy" decoding="async" alt="A sitter glancing sideways in a bright blue bucket hat with yellow lettering.">
         </a>
-        <a href="paintings/watercolor-study-large.jpg">
-          <img src="paintings/watercolor-study.jpg" width="640" height="589"
-               srcset="paintings/watercolor-study.jpg 640w, paintings/watercolor-study-large.jpg 1500w"
+        <a href="paintings/painted-eyes-large.jpg">
+          <img src="paintings/painted-eyes.jpg" width="640" height="839"
+               srcset="paintings/painted-eyes.jpg 640w, paintings/painted-eyes-large.jpg 1144w"
                sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
-               loading="lazy" decoding="async" alt="A lightly painted face beside watercolor pans and a round mixing palette.">
+               loading="lazy" decoding="async" alt="Two painted eyes, one with lavender shadow and the other with vivid red shadow.">
         </a>
         <a href="paintings/red-cards-large.jpg">
           <img src="paintings/red-cards.jpg" width="640" height="829"
@@ -106,7 +109,7 @@
                loading="lazy" decoding="async" alt="A figure in red holding red-backed cards, with softly blurred facial features.">
         </a>
         <div class="art-feature">
-          <a id="pink-shell" href="paintings/pink-shell-large.jpg">
+          <a class="featured-artwork" id="pink-shell" href="paintings/pink-shell-large.jpg">
             <img src="paintings/pink-shell.jpg" width="640" height="460"
                  srcset="paintings/pink-shell.jpg 640w, paintings/pink-shell-large.jpg 1500w"
                  sizes="auto, (min-width: 64rem) 38rem, (min-width: 48rem) 60vw, 94vw"
@@ -125,29 +128,23 @@
                sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
                loading="lazy" decoding="async" alt="White-frosted doughnuts with colorful sprinkles and lit birthday candles.">
         </a>
-        <a href="paintings/white-haired-portrait-large.jpg">
-          <img src="paintings/white-haired-portrait.jpg" width="640" height="823"
-               srcset="paintings/white-haired-portrait.jpg 640w, paintings/white-haired-portrait-large.jpg 1167w"
-               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
-               loading="lazy" decoding="async" alt="A white-haired, bearded man painted against a dark green background.">
-        </a>
         <a href="paintings/pen-study-large.jpg">
           <img src="paintings/pen-study.jpg" width="640" height="555"
                srcset="paintings/pen-study.jpg 640w, paintings/pen-study-large.jpg 1500w"
                sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
                loading="lazy" decoding="async" alt="A drawing of eyes and a nose with a black pen lying diagonally across the page.">
         </a>
-        <a href="paintings/smiling-profile-large.jpg">
-          <img src="paintings/smiling-profile.jpg" width="640" height="873"
-               srcset="paintings/smiling-profile.jpg 640w, paintings/smiling-profile-large.jpg 1100w"
+        <a href="paintings/watercolor-study-large.jpg">
+          <img src="paintings/watercolor-study.jpg" width="640" height="589"
+               srcset="paintings/watercolor-study.jpg 640w, paintings/watercolor-study-large.jpg 1500w"
                sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
-               loading="lazy" decoding="async" alt="A smiling woman in profile, her face lit against a dark background.">
+               loading="lazy" decoding="async" alt="A lightly painted face beside watercolor pans and a round mixing palette.">
         </a>
-        <a href="paintings/ink-ladder-large.jpg">
-          <img src="paintings/ink-ladder.jpg" width="640" height="649"
-               srcset="paintings/ink-ladder.jpg 640w, paintings/ink-ladder-large.jpg 1480w"
+        <a href="paintings/ink-web-large.jpg">
+          <img src="paintings/ink-web.jpg" width="640" height="480"
+               srcset="paintings/ink-web.jpg 640w, paintings/ink-web-large.jpg 1500w"
                sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
-               loading="lazy" decoding="async" alt="An ink drawing of a ladder, floating eyes and concentric ripples on a sketchbook page.">
+               loading="lazy" decoding="async" alt="An abstract network of black ink and white oval shapes spreading across a page.">
         </a>
         <a href="paintings/double-eyes-large.jpg">
           <img src="paintings/double-eyes.jpg" width="640" height="1138"
@@ -155,12 +152,20 @@
                sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
                loading="lazy" decoding="async" alt="A tilted portrait with two pairs of eyes on pink, beside a paint-covered palette.">
         </a>
-        <a href="paintings/rose-portrait-large.jpg">
-          <img src="paintings/rose-portrait.jpg" width="640" height="838"
-               srcset="paintings/rose-portrait.jpg 640w, paintings/rose-portrait-large.jpg 1145w"
-               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
-               loading="lazy" decoding="async" alt="A face painted on pale canvas with loose rose-colored strokes across the cheeks.">
-        </a>
+        <div class="art-feature art-feature--portrait-first">
+          <a href="paintings/smiling-profile-large.jpg">
+            <img src="paintings/smiling-profile.jpg" width="640" height="873"
+                 srcset="paintings/smiling-profile.jpg 640w, paintings/smiling-profile-large.jpg 1100w"
+                 sizes="auto, (min-width: 64rem) 26rem, (min-width: 48rem) 42vw, (min-width: 22rem) 46vw, 92vw"
+                 loading="lazy" decoding="async" alt="A smiling woman in profile, her face lit against a dark background.">
+          </a>
+          <a class="featured-artwork" id="ink-ladder" href="paintings/ink-ladder-large.jpg">
+            <img src="paintings/ink-ladder.jpg" width="640" height="649"
+                 srcset="paintings/ink-ladder.jpg 640w, paintings/ink-ladder-large.jpg 1480w"
+                 sizes="auto, (min-width: 64rem) 35rem, (min-width: 48rem) 54vw, 94vw"
+                 loading="lazy" decoding="async" alt="An ink drawing of a ladder, floating eyes and concentric ripples on a sketchbook page.">
+          </a>
+        </div>
       </div>
     </section>
     <section id="book-list" aria-labelledby="books-title" tabindex="-1">
@@ -177,6 +182,11 @@
       </ul>
     </section>
   </main>
+  <dialog class="art-viewer" aria-label="Artwork viewer">
+    <form method="dialog">
+      <button type="submit" autofocus aria-label="Close artwork">×</button>
+    </form>
+  </dialog>
   <footer>
     <nav class="socials" aria-label="Social profiles">
       <a href="https://github.com/oliviabarnett" aria-label="GitHub" title="GitHub">
