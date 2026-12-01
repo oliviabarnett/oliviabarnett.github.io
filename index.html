@@ -4,12 +4,409 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Olivia Malone</title>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=rowan@400&amp;display=swap">
   <style>
-    body { font: 1rem system-ui, sans-serif; }
-    h1 { margin: 0; font: inherit; }
+    :root {
+      position: relative;
+      color-scheme: dark;
+      --paper: #372a36;
+      --fine-rule: #41343f;
+      --major-rule: #4b3f49;
+      --cross: #6b5c67;
+      background-color: var(--paper);
+      color: #f3ecee;
+    }
+    :root::before, :root::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+    :root::after {
+      background-image:
+        conic-gradient(at 9px 1px, transparent 75%, var(--cross) 0),
+        conic-gradient(at 1px 9px, transparent 75%, var(--cross) 0);
+      background-size: 128px 128px;
+      background-position: 12px 16px, 16px 12px;
+    }
+    /* The SVG places this one cross on the curved rule. */
+    .hand-drawn-grid::after {
+      mask-image: linear-gradient(to right, transparent 24px, black 24px),
+                  linear-gradient(to bottom, black calc(var(--curved-rule-y) - 6px), transparent calc(var(--curved-rule-y) - 6px) calc(var(--curved-rule-y) + 6px), black calc(var(--curved-rule-y) + 6px));
+    }
+    :root::before {
+      background-image:
+        linear-gradient(to right, var(--major-rule) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--horizontal-major-ink, var(--major-rule)) 1px, transparent 1px),
+        linear-gradient(to right, var(--fine-rule) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--horizontal-ink, var(--fine-rule)) 1px, transparent 1px);
+      background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
+      background-position: 16px 16px;
+    }
+    .hand-drawn-grid { --horizontal-ink: transparent; --horizontal-major-ink: transparent; }
+    #fine-grid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+      fill: none;
+      stroke: var(--fine-rule);
+    }
+    .edge-bend {
+      vector-effect: non-scaling-stroke;
+      stroke: color-mix(in srgb, var(--fine-rule) 65%, var(--major-rule));
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      :root { scroll-behavior: smooth; }
+      .edge-bend {
+        animation: flex-line var(--duration) ease-in-out var(--delay) infinite alternate;
+      }
+      @keyframes flex-line {
+        from { transform: scaleY(0.7); }
+        to { transform: scaleY(1.25); }
+      }
+    }
+    body {
+      --gutter: max(1.5rem, min(5vw, 4rem), calc(50% - 30rem));
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0 var(--gutter);
+      margin-inline: calc(16px + round(nearest, var(--gutter) - 16px, 32px));
+      font: 1rem "Rowan", Georgia, serif;
+    }
+    .intro {
+      box-sizing: border-box;
+      padding-top: clamp(3.5rem, 8vw, 7rem);
+      min-height: 384px;
+      min-height: round(nearest, clamp(288px, 64svh, 608px), 32px);
+    }
+    h1, h2, h3 {
+      text-shadow: 0 0 0.07em rgb(255 255 255 / 18%), 0 0 0.24em rgb(255 255 255 / 12%);
+    }
+    h1 {
+      position: relative;
+      isolation: isolate;
+      width: fit-content;
+      margin: 0;
+      font-size: clamp(2.75rem, 2rem + 2.5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    h1::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -0.25em -0.4em;
+      border-radius: 0.55em;
+      background: var(--paper);
+      filter: blur(0.3em);
+      pointer-events: none;
+    }
+    .section-links {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0 0.55em;
+      margin-top: 0.5rem;
+      color: #dfd4db;
+      font-size: 1.0625rem;
+    }
+    .section-links a {
+      color: inherit;
+      padding-block: 0.35em;
+      text-decoration: none;
+    }
+    .section-links a:hover, .section-links a:focus-visible {
+      color: #f3ecee;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    .section-links span { color: #ac9daa; }
+    .bio {
+      max-width: 47rem;
+      margin-top: clamp(1.5rem, 4vw, 3rem);
+      font-size: 1.125rem;
+      line-height: 1.5;
+    }
+    .bio p { margin: 0; }
+    .bio p + p { margin-top: 0.5rem; }
+    .bio a { color: inherit; text-underline-offset: 0.2em; }
+    main section {
+      min-height: 320px;
+      min-height: round(nearest, clamp(224px, 44svh, 416px), 32px);
+      scroll-margin-top: 64px;
+    }
+    main section:last-child { min-height: max(320px, calc(100svh - 64px)); }
+    h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.015em;
+    }
+    /* The bottom of this zero-width spacer puts the text baseline on a rule. */
+    h2::before { content: ""; display: inline-block; height: 48px; }
+    #artsy-things { padding-bottom: 64px; }
+    .art-grid {
+      --art-gap: clamp(0.625rem, 1.5vw, 1rem);
+      columns: 3;
+      column-gap: var(--art-gap);
+      margin-top: 1.5rem;
+    }
+    .art-grid a {
+      display: block;
+      break-inside: avoid;
+      margin-bottom: var(--art-gap);
+      cursor: zoom-in;
+    }
+    .art-grid img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .art-grid a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; color: inherit; }
+    @media (max-width: 47.99rem) { .art-grid { columns: 2; } }
+    @media (max-width: 21.99rem) { .art-grid { columns: 1; } }
+    #writings { display: flow-root; }
+    .profile-link {
+      display: inline-block;
+      margin-top: 0.75rem;
+      color: #dfd4db;
+      text-underline-offset: 0.2em;
+    }
+    :is(#writings, #book-list):focus-visible { outline: none; }
+    :is(#writings, #book-list):focus-visible h2 { box-shadow: -0.18em 0 var(--cross); }
+    .reading-links {
+      padding: 0;
+      margin: 0.3rem 0 2rem;
+      list-style: none;
+    }
+    #writings .reading-links { margin-top: 1.25rem; }
+    #book-list h3 {
+      margin: 2rem 0 0;
+      font-size: 1.25rem;
+      font-weight: 400;
+    }
+    .reading-links a {
+      display: inline-block;
+      padding-block: 0.3rem;
+      color: inherit;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      text-decoration-color: var(--cross);
+      text-underline-offset: 0.2em;
+    }
+    .reading-links cite { font-style: normal; }
+    :is(.profile-link, .reading-links a):is(:hover, :focus-visible) {
+      color: #fff;
+      text-decoration-color: currentColor;
+    }
+    footer {
+      margin-top: auto;
+      padding-block: 2rem clamp(1rem, 4vh, 2.5rem);
+    }
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    .socials a {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      color: #cbbeca;
+      border-radius: 0.25rem;
+    }
+    .socials a:hover, .socials a:focus-visible { color: #f3ecee; }
+    .socials a:focus-visible { outline: 2px solid currentColor; }
+    .socials svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
   </style>
 </head>
 <body>
-  <h1>Olivia Malone</h1>
+  <svg id="fine-grid" aria-hidden="true" focusable="false"></svg>
+  <script src="paper.js" defer></script>
+  <main>
+    <header class="intro">
+      <h1>Olivia Malone</h1>
+      <nav class="section-links" aria-label="On this page">
+        <a href="#writings">Writings</a><span aria-hidden="true">·</span>
+        <a href="#artsy-things">Artsy Things</a><span aria-hidden="true">·</span>
+        <a href="#book-list">Book List</a>
+      </nav>
+      <div class="bio">
+        <p>I’m an engineer who sometimes paints, reads things, and writes to figure out what I think.</p>
+        <p>currently building <a href="https://clkd.xyz/">clkd.xyz</a> (<a href="https://www.youtube.com/watch?v=0-5YkdIocl0">see me talk about it here</a>)</p>
+      </div>
+    </header>
+    <section id="writings" aria-labelledby="writings-title" tabindex="-1">
+      <h2 id="writings-title">Writings</h2>
+      <a class="profile-link" href="https://oliviabarnett.substack.com/">My Substack</a>
+      <ul class="reading-links" role="list" aria-labelledby="writings-title">
+        <li><a href="https://oliviabarnett.substack.com/p/reaction-to-let-a-thousand-societies">Reaction to Let a thousand societies bloom</a></li>
+        <li><a href="https://oliviabarnett.substack.com/p/origin-story">Origin Story</a></li>
+        <li><a href="https://oliviabarnett.substack.com/p/are-all-atheists-unhappy">Are All Atheists Unhappy?</a></li>
+        <li><a href="https://oliviabarnett.substack.com/p/collective-blame">Collective Blame</a></li>
+        <li><a href="https://oliviabarnett.substack.com/p/late-capitalism-flip-flops-and-fictional">Late Capitalism, Flip Flops, and Fictional Geniuses</a></li>
+      </ul>
+    </section>
+    <section id="artsy-things" aria-labelledby="artsy-title" tabindex="-1">
+      <h2 id="artsy-title">Artsy Things</h2>
+      <div class="art-grid">
+        <a href="paintings/closed-eyes-large.jpg">
+          <img src="paintings/closed-eyes.jpg" width="640" height="854"
+               srcset="paintings/closed-eyes.jpg 640w, paintings/closed-eyes-large.jpg 1125w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A smiling portrait with closed eyes and sunlit cheeks against a blue background.">
+        </a>
+        <a href="paintings/ink-shore-large.jpg">
+          <img src="paintings/ink-shore.jpg" width="640" height="449"
+               srcset="paintings/ink-shore.jpg 640w, paintings/ink-shore-large.jpg 1500w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A surreal ink landscape with a house, an eye, a winged creature and a boat.">
+        </a>
+        <a href="paintings/pink-doughnut-portrait-large.jpg">
+          <img src="paintings/pink-doughnut-portrait.jpg" width="640" height="879"
+               srcset="paintings/pink-doughnut-portrait.jpg 640w, paintings/pink-doughnut-portrait-large.jpg 1092w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A person holding a sprinkle-covered doughnut up to their face against a pink background.">
+        </a>
+        <a href="paintings/picnic-large.jpg">
+          <img src="paintings/picnic.jpg" width="640" height="714"
+               srcset="paintings/picnic.jpg 640w, paintings/picnic-large.jpg 1345w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="Three figures on picnic blankets in a wide green field.">
+        </a>
+        <a href="paintings/blue-profile-large.jpg">
+          <img src="paintings/blue-profile.jpg" width="640" height="856"
+               srcset="paintings/blue-profile.jpg 640w, paintings/blue-profile-large.jpg 1122w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A side-profile portrait of a bearded man in a black shirt against dark blue.">
+        </a>
+        <a href="paintings/painted-eyes-large.jpg">
+          <img src="paintings/painted-eyes.jpg" width="640" height="839"
+               srcset="paintings/painted-eyes.jpg 640w, paintings/painted-eyes-large.jpg 1144w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="Two painted eyes, one with lavender shadow and the other with vivid red shadow.">
+        </a>
+        <a href="paintings/fruit-picker-large.jpg">
+          <img src="paintings/fruit-picker.jpg" width="640" height="887"
+               srcset="paintings/fruit-picker.jpg 640w, paintings/fruit-picker-large.jpg 1082w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A figure in a straw hat reaching into leafy branches with a metal bucket at their waist.">
+        </a>
+        <a href="paintings/ink-web-large.jpg">
+          <img src="paintings/ink-web.jpg" width="640" height="480"
+               srcset="paintings/ink-web.jpg 640w, paintings/ink-web-large.jpg 1500w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="An abstract network of black ink and white oval shapes spreading across a page.">
+        </a>
+        <a href="paintings/blue-hat-large.jpg">
+          <img src="paintings/blue-hat.jpg" width="640" height="872"
+               srcset="paintings/blue-hat.jpg 640w, paintings/blue-hat-large.jpg 1101w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A sitter glancing sideways in a bright blue bucket hat with yellow lettering.">
+        </a>
+        <a href="paintings/watercolor-study-large.jpg">
+          <img src="paintings/watercolor-study.jpg" width="640" height="589"
+               srcset="paintings/watercolor-study.jpg 640w, paintings/watercolor-study-large.jpg 1500w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A lightly painted face beside watercolor pans and a round mixing palette.">
+        </a>
+        <a href="paintings/red-cards-large.jpg">
+          <img src="paintings/red-cards.jpg" width="640" height="829"
+               srcset="paintings/red-cards.jpg 640w, paintings/red-cards-large.jpg 1157w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A figure in red holding red-backed cards, with softly blurred facial features.">
+        </a>
+        <a href="paintings/pink-shell-large.jpg">
+          <img src="paintings/pink-shell.jpg" width="640" height="460"
+               srcset="paintings/pink-shell.jpg 640w, paintings/pink-shell-large.jpg 1500w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A sketchbook drawing of a pink shell among columns, an arch, eyes and hanging lights.">
+        </a>
+        <a href="paintings/seated-figure-large.jpg">
+          <img src="paintings/seated-figure.jpg" width="640" height="805"
+               srcset="paintings/seated-figure.jpg 640w, paintings/seated-figure-large.jpg 1192w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A seated figure in a red shirt with their head bent over their hands.">
+        </a>
+        <a href="paintings/birthday-doughnuts-large.jpg">
+          <img src="paintings/birthday-doughnuts.jpg" width="640" height="634"
+               srcset="paintings/birthday-doughnuts.jpg 640w, paintings/birthday-doughnuts-large.jpg 1500w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="White-frosted doughnuts with colorful sprinkles and lit birthday candles.">
+        </a>
+        <a href="paintings/white-haired-portrait-large.jpg">
+          <img src="paintings/white-haired-portrait.jpg" width="640" height="823"
+               srcset="paintings/white-haired-portrait.jpg 640w, paintings/white-haired-portrait-large.jpg 1167w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A white-haired, bearded man painted against a dark green background.">
+        </a>
+        <a href="paintings/pen-study-large.jpg">
+          <img src="paintings/pen-study.jpg" width="640" height="555"
+               srcset="paintings/pen-study.jpg 640w, paintings/pen-study-large.jpg 1500w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A drawing of eyes and a nose with a black pen lying diagonally across the page.">
+        </a>
+        <a href="paintings/smiling-profile-large.jpg">
+          <img src="paintings/smiling-profile.jpg" width="640" height="873"
+               srcset="paintings/smiling-profile.jpg 640w, paintings/smiling-profile-large.jpg 1100w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A smiling woman in profile, her face lit against a dark background.">
+        </a>
+        <a href="paintings/ink-ladder-large.jpg">
+          <img src="paintings/ink-ladder.jpg" width="640" height="649"
+               srcset="paintings/ink-ladder.jpg 640w, paintings/ink-ladder-large.jpg 1480w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="An ink drawing of a ladder, floating eyes and concentric ripples on a sketchbook page.">
+        </a>
+        <a href="paintings/double-eyes-large.jpg">
+          <img src="paintings/double-eyes.jpg" width="640" height="1138"
+               srcset="paintings/double-eyes.jpg 640w, paintings/double-eyes-large.jpg 843w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A tilted portrait with two pairs of eyes on pink, beside a paint-covered palette.">
+        </a>
+        <a href="paintings/rose-portrait-large.jpg">
+          <img src="paintings/rose-portrait.jpg" width="640" height="838"
+               srcset="paintings/rose-portrait.jpg 640w, paintings/rose-portrait-large.jpg 1145w"
+               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
+               loading="lazy" decoding="async" alt="A face painted on pale canvas with loose rose-colored strokes across the cheeks.">
+        </a>
+      </div>
+    </section>
+    <section id="book-list" aria-labelledby="books-title" tabindex="-1">
+      <h2 id="books-title">Book List</h2>
+      <a class="profile-link" href="https://www.goodreads.com/user/show/184114343-olivia-barnett">My Goodreads</a>
+      <h3 id="favorites-title">Favorites</h3>
+      <ul class="reading-links" role="list" aria-labelledby="favorites-title">
+        <li><a href="https://www.goodreads.com/book/show/2266884"><cite>The Dragonriders of Pern</cite>, Anne McCaffrey</a></li>
+        <li><a href="https://www.goodreads.com/book/show/100165.The_Moral_Animal"><cite>The Moral Animal</cite>, Robert Wright</a></li>
+        <li><a href="https://www.goodreads.com/book/show/13511479-do-androids-dream-of-electric-sheep"><cite>Do Androids Dream of Electric Sheep?</cite>, Philip K. Dick</a></li>
+        <li><a href="https://www.goodreads.com/book/show/13236833.My_Struggle_Book_One"><cite>My Struggle: Book One</cite>, Karl Ove Knausgaard</a></li>
+        <li><a href="https://www.goodreads.com/book/show/13478270-for-a-new-liberty"><cite>For a New Liberty: The Libertarian Manifesto</cite>, Murray N. Rothbard</a></li>
+        <li><a href="https://www.goodreads.com/book/show/29044.The_Secret_History"><cite>The Secret History</cite>, Donna Tartt</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <nav class="socials" aria-label="Social profiles">
+      <a href="https://github.com/oliviabarnett" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a href="https://x.com/livia___22" aria-label="X" title="X">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/oliviabarnett" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+    </nav>
+  </footer>
 </body>
 </html>
