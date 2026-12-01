@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Sinistre";
+  src: url("fonts/sinistre/Sinistre-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   position: relative;
   color-scheme: dark;
@@ -85,6 +93,7 @@ body {
 }
 .intro {
   box-sizing: border-box;
+  isolation: isolate;
   padding-top: clamp(3.5rem, 8vw, 7rem);
   min-height: 384px;
   min-height: round(nearest, clamp(288px, 64svh, 608px), 32px);
@@ -95,12 +104,15 @@ h1, h2, h3 {
 }
 h1 {
   position: relative;
-  isolation: isolate;
   width: fit-content;
   margin: 0;
-  font-size: clamp(2.75rem, 2rem + 2.5vw, 4rem);
+  color: #fff;
+  font-family: "Sinistre", "Rowan", Georgia, serif;
+  font-size: clamp(2.75rem, 0.6rem + 11.4vw, 6.5rem);
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
+  text-shadow: 0 0 0.06em rgb(255 255 255 / 36%), 0 0 0.22em rgb(255 255 255 / 22%), 0 0 0.42em rgb(255 255 255 / 10%);
 }
 h1::before {
   content: "";
@@ -132,6 +144,23 @@ h1::before {
   text-underline-offset: 0.2em;
 }
 .section-links span { color: #ac9daa; }
+.socials {
+  display: flex;
+  gap: 0.25rem;
+  margin-block-start: 0.25rem;
+  margin-inline-start: -0.75rem;
+}
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #cbbeca;
+  border-radius: 0.25rem;
+}
+.socials a:hover, .socials a:focus-visible { color: var(--ink); }
+.socials a:focus-visible { outline: 2px solid currentColor; }
+.socials svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
 .bio {
   max-width: 47rem;
   margin-top: clamp(1.5rem, 4vw, 3rem);
@@ -300,24 +329,3 @@ h2::before { content: ""; display: inline-block; height: 48px; }
   color: #fff;
   text-decoration-color: currentColor;
 }
-
-footer {
-  margin-top: auto;
-  padding-block: 2rem clamp(1rem, 4vh, 2.5rem);
-}
-.socials {
-  display: flex;
-  justify-content: center;
-  gap: 0.75rem;
-}
-.socials a {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  color: #cbbeca;
-  border-radius: 0.25rem;
-}
-.socials a:hover, .socials a:focus-visible { color: var(--ink); }
-.socials a:focus-visible { outline: 2px solid currentColor; }
-.socials svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
