@@ -178,6 +178,19 @@ h2::before { content: ""; display: inline-block; height: 48px; }
   height: auto;
 }
 .art-grid a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; color: inherit; }
+.art-rows {
+  --row-height: 26%;
+  column-span: all;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--art-gap);
+}
+/* Each artwork takes its share of a row according to its width-to-height ratio. */
+.art-rows > a {
+  flex: calc(var(--ratio)) 1 calc(var(--row-height) * var(--ratio));
+  min-width: 0;
+  margin: 0;
+}
 .art-feature {
   column-span: all;
   display: grid;
@@ -192,11 +205,16 @@ h2::before { content: ""; display: inline-block; height: 48px; }
 .featured-artwork { scroll-margin-top: 1rem; }
 @media (max-width: 47.99rem) {
   .art-grid { columns: 2; }
+  .art-rows { --row-height: 48%; }
   .art-feature { display: contents; }
   .featured-artwork { column-span: all; padding-top: var(--art-gap); }
   .art-feature:first-child > :first-child { column-span: all; padding-top: 0; }
 }
-@media (max-width: 21.99rem) { .art-grid { columns: 1; } }
+@media (max-width: 21.99rem) {
+  .art-grid { columns: 1; }
+  .art-rows { flex-direction: column; }
+  .art-rows > a { flex: none; }
+}
 
 :root:has(.art-viewer[open]) { overflow: hidden; }
 .art-viewer {
