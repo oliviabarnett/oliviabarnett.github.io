@@ -171,7 +171,20 @@
       height: auto;
     }
     .art-grid a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; color: inherit; }
-    @media (max-width: 47.99rem) { .art-grid { columns: 2; } }
+    .art-feature {
+      column-span: all;
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      column-gap: var(--art-gap);
+      align-items: start;
+      padding-top: var(--art-gap);
+    }
+    #pink-shell { scroll-margin-top: 1rem; }
+    @media (max-width: 47.99rem) {
+      .art-grid { columns: 2; }
+      .art-feature { display: contents; }
+      #pink-shell { column-span: all; padding-top: var(--art-gap); }
+    }
     @media (max-width: 21.99rem) { .art-grid { columns: 1; } }
     #writings { display: flow-root; }
     .profile-link {
@@ -326,18 +339,20 @@
                sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
                loading="lazy" decoding="async" alt="A figure in red holding red-backed cards, with softly blurred facial features.">
         </a>
-        <a href="paintings/pink-shell-large.jpg">
-          <img src="paintings/pink-shell.jpg" width="640" height="460"
-               srcset="paintings/pink-shell.jpg 640w, paintings/pink-shell-large.jpg 1500w"
-               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
-               loading="lazy" decoding="async" alt="A sketchbook drawing of a pink shell among columns, an arch, eyes and hanging lights.">
-        </a>
-        <a href="paintings/seated-figure-large.jpg">
-          <img src="paintings/seated-figure.jpg" width="640" height="805"
-               srcset="paintings/seated-figure.jpg 640w, paintings/seated-figure-large.jpg 1192w"
-               sizes="auto, (min-width: 64rem) 20rem, (min-width: 48rem) 30vw, (min-width: 22rem) 46vw, 92vw"
-               loading="lazy" decoding="async" alt="A seated figure in a red shirt with their head bent over their hands.">
-        </a>
+        <div class="art-feature">
+          <a id="pink-shell" href="paintings/pink-shell-large.jpg">
+            <img src="paintings/pink-shell.jpg" width="640" height="460"
+                 srcset="paintings/pink-shell.jpg 640w, paintings/pink-shell-large.jpg 1500w"
+                 sizes="auto, (min-width: 64rem) 38rem, (min-width: 48rem) 60vw, 94vw"
+                 loading="lazy" decoding="async" alt="A sketchbook drawing of a pink shell among columns, an arch, eyes and hanging lights.">
+          </a>
+          <a href="paintings/seated-figure-large.jpg">
+            <img src="paintings/seated-figure.jpg" width="640" height="805"
+                 srcset="paintings/seated-figure.jpg 640w, paintings/seated-figure-large.jpg 1192w"
+                 sizes="auto, (min-width: 64rem) 22rem, (min-width: 48rem) 34vw, (min-width: 22rem) 46vw, 92vw"
+                 loading="lazy" decoding="async" alt="A seated figure in a red shirt with their head bent over their hands.">
+          </a>
+        </div>
         <a href="paintings/birthday-doughnuts-large.jpg">
           <img src="paintings/birthday-doughnuts.jpg" width="640" height="634"
                srcset="paintings/birthday-doughnuts.jpg 640w, paintings/birthday-doughnuts-large.jpg 1500w"
