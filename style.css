@@ -208,7 +208,7 @@ h2::before { content: ""; display: inline-block; height: 48px; }
 }
 .art-grid a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; color: inherit; }
 .art-rows {
-  --row-height: 26%;
+  --row-height: 30%;
   column-span: all;
   display: flex;
   flex-wrap: wrap;
