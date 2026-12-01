@@ -112,7 +112,7 @@ h1 {
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  text-shadow: 0 0 0.06em rgb(255 255 255 / 36%), 0 0 0.22em rgb(255 255 255 / 22%), 0 0 0.42em rgb(255 255 255 / 10%);
+  text-shadow: 0 0 0.06em rgb(255 255 255 / 36%), 0 0 0.22em rgb(255 255 255 / 22%), 0 0 0.28em rgb(255 255 255 / 7%);
 }
 h1::before {
   content: "";
