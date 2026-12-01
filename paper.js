@@ -15,6 +15,10 @@ const waves = [
   "M0 0 C5 0 7 3 12 3 S22 -6 29 -6 S41 7 48 7 S60 -6 67 -6 S79 3 84 3 S91 0 96 0",
   "M0 0 C4 0 6 -3 10 -3 S18 5 23 5 S31 -7 37 -7 S45 7 51 7 S60 -6 65 -6 S73 4 78 4 S85 -2 89 -2 S93 0 96 0",
 ];
+const loops = [
+  "M0 0 C12 0 20 5 30 4 C39 3 51 -5 47 -12 C43 -19 33 -11 37 -4 C41 3 52 4 62 2 C74 0 85 0 96 0",
+  "M0 0 C13 0 25 4 39 2 C49 0 66 -7 61 -13 C56 -19 48 -12 51 -5 C55 3 66 4 76 2 C84 0 91 0 96 0",
+];
 const kinks = [
   "M0 0 H9 L20 1 L29 -3 L37 4 L45 1 L55 2 L67 -1 Q77 0 85 0 H96",
   "M0 0 H12 Q18 0 24 -1 L34 -3 L42 2 L47 -1 L57 3 L70 0.5 Q84 0 96 0",
@@ -33,7 +37,8 @@ const groups = [];
 const firstSide = Math.floor(Math.random() * 2);
 function createLineGroup(index) {
   // Stagger the ripples so both sides get a mix of waves and quieter bends.
-  const curves = index % 4 === 0 || index % 4 === 3 ? waves : bends;
+  let curves = index % 4 === 0 || index % 4 === 3 ? waves : bends;
+  if (index % 5 === 0) curves = loops;
   return {
     slot: 1 + Math.floor(Math.random() * 3),
     fromRight: (index + firstSide) % 2 === 1,
