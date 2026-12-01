@@ -187,7 +187,7 @@ h2::before { content: ""; display: inline-block; height: 48px; }
 }
 /* Each artwork takes its share of a row according to its width-to-height ratio. */
 .art-rows > a {
-  flex: calc(var(--ratio)) 1 calc(var(--row-height) * var(--ratio));
+  flex: calc(2 * var(--ratio)) 1 calc(var(--row-height) * var(--ratio));
   min-width: 0;
   margin: 0;
 }
@@ -199,13 +199,13 @@ h2::before { content: ""; display: inline-block; height: 48px; }
   align-items: start;
   padding-top: var(--art-gap);
 }
-.art-feature--landscape { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+.art-feature--landscape { grid-template-columns: minmax(0, 1.975fr) minmax(0, 1fr); }
 .art-feature--opening { grid-template-columns: minmax(0, 1.358fr) minmax(0, 1fr); }
 .art-feature:first-child { padding-top: 0; }
 .featured-artwork { scroll-margin-top: 1rem; }
 @media (max-width: 47.99rem) {
   .art-grid { columns: 2; }
-  .art-rows { --row-height: 48%; }
+  .art-rows { --row-height: 44%; }
   .art-feature { display: contents; }
   .featured-artwork { column-span: all; padding-top: var(--art-gap); }
   .art-feature:first-child > :first-child { column-span: all; padding-top: 0; }
@@ -286,6 +286,16 @@ h2::before { content: ""; display: inline-block; height: 48px; }
   text-underline-offset: 0.2em;
 }
 .reading-links cite { font-style: normal; }
+#book-list li + li { margin-top: 0.8rem; }
+.book-note {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.45em;
+  max-width: 60ch;
+  margin: 0 0 0 0.75rem;
+  color: var(--muted-ink);
+  line-height: 1.45;
+}
 :is(.profile-link, .reading-links a):is(:hover, :focus-visible) {
   color: #fff;
   text-decoration-color: currentColor;
