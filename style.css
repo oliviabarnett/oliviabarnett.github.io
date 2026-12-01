@@ -95,8 +95,8 @@ body {
   box-sizing: border-box;
   isolation: isolate;
   padding-top: clamp(3.5rem, 8vw, 7rem);
-  min-height: 384px;
-  min-height: round(nearest, clamp(288px, 64svh, 608px), 32px);
+  min-height: 100vh;
+  min-height: round(up, 100lvh, 32px);
 }
 h1, h2, h3 {
   font-weight: 400;
